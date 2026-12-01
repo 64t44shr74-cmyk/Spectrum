@@ -756,6 +756,14 @@ function openDeal(id) {
   openDlg(`${d.id} · ${TYPES[d.type]}`, body, foot);
 }
 
+/* ---------------- colour schemes ---------------- */
+const PALETTES = [['emerald', 'Emerald'], ['navy', 'Navy bank'], ['graphite', 'Graphite & amber'], ['burgundy', 'Burgundy'], ['teal', 'Teal']];
+function applyPalette(p) {
+  if (!PALETTES.some(x => x[0] === p)) p = 'emerald';
+  if (p === 'emerald') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', p);
+  const sel = $('#palSel'); if (sel) { sel.innerHTML = opts(PALETTES, p); sel.value = p; }
+}
+
 /* ---------------- events ---------------- */
 const A = {
   close: closeDlg,
@@ -864,7 +872,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.id === 'userSel') { S.user = t.value; save(); toast(`Now working as ${user().name} (${user().role})`); render(); }
+  if (t.id === 'palSel') { S.palette = t.value; applyPalette(t.value); save(true); render(); }
+  else if (t.id === 'userSel') { S.user = t.value; save(); toast(`Now working as ${user().name} (${user().role})`); render(); }
   else if (t.closest('#ticket')) { if (t.name === 'type') { const prev = { ...readTicket(), portfolio: undefined }; $('#dlgBody .db').innerHTML = ticketHtml(defaults(t.value, prev)); } else if (['base', 'quote', 'ccy'].includes(t.name)) { const cur = readTicket(); const n = defaults(cur.type, cur); $('#dlgBody .db').innerHTML = ticketHtml({ ...cur, ...Object.fromEntries(['rate', 'nearRate', 'farRate', 'strike', 'premium', 'basis'].filter(k => k in n).map(k => [k, n[k]])) }); } priceTicket(); }
   else if (t.id === 'fStatus') { ui.dealStatus = t.value; render(); }
   else if (t.id === 'fPay') { ui.payStatus = t.value; render(); }
@@ -900,6 +909,7 @@ $('#liveBtn').addEventListener('click', e => {
 
 (async () => {
   await load();
+  applyPalette(S.palette || 'emerald');
   $('#userSel').innerHTML = USERS.map(u => `<option value="${u.id}"${u.id === S.user ? ' selected' : ''}>${esc(u.name)} · ${u.role}</option>`).join('');
   render();
 })();
