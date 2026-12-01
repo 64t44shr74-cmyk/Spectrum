@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>SPT202612010754210013</MsgId>
+      <CreDtTm>2026-12-01T07:54:21</CreDtTm>
+      <NbOfTxs>5</NbOfTxs>
+      <CtrlSum>43887477.26</CtrlSum>
+      <InitgPty>
+        <Nm>Acme Industries AG</Nm>
+        <Id><OrgId><LEI>5299000ACMEDEMO00012</LEI></OrgId></Id>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>SPT202612010754210013-001</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>false</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>10834200.00</CtrlSum>
+      <PmtTpInf>
+        <InstrPrty>HIGH</InstrPrty>
+        <SvcLvl><Cd>URGP</Cd></SvcLvl>
+        <CtgyPurp><Cd>TREA</Cd></CtgyPurp>
+      </PmtTpInf>
+      <ReqdExctnDt><Dt>2027-03-01</Dt></ReqdExctnDt>
+      <Dbtr>
+        <Nm>Acme Industries AG</Nm>
+        <PstlAdr><TwnNm>Mannheim</TwnNm><Ctry>DE</Ctry></PstlAdr>
+        <Id><OrgId><LEI>5299000ACMEDEMO00012</LEI></OrgId></Id>
+      </Dbtr>
+      <DbtrAcct><Id><Othr><Id>4008032224</Id></Othr></Id><Ccy>USD</Ccy></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>HUTCUS33XXX</BICFI></FinInstnId></DbtrAgt>
+      <ChrgBr>SHAR</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId><InstrId>PI000302</InstrId><EndToEndId>FX000121-PI000302</EndToEndId><UETR>f919820e-3c11-4d3b-8bf0-4cab73555f36</UETR></PmtId>
+        <Amt><InstdAmt Ccy="USD">10834200.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>HUTCUS33XXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr>
+          <Nm>Hudson Trust Company</Nm>
+          <PstlAdr><TwnNm>New York</TwnNm><Ctry>US</Ctry></PstlAdr>
+          <Id><OrgId><AnyBIC>HUTCUS33XXX</AnyBIC><LEI>549300HUDSONDEMO0027</LEI></OrgId></Id>
+        </Cdtr>
+        <CdtrAcct><Id><Othr><Id>4009196579</Id></Othr></Id></CdtrAcct>
+        <Purp><Cd>TREA</Cd></Purp>
+        <RmtInf><Ustrd>FX forward FX000121 Counter conf MT300/480000</Ustrd></RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>SPT202612010754210013-002</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>false</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>6738080.00</CtrlSum>
+      <PmtTpInf>
+        <InstrPrty>HIGH</InstrPrty>
+        <SvcLvl><Cd>URGP</Cd></SvcLvl>
+        <CtgyPurp><Cd>TREA</Cd></CtgyPurp>
+      </PmtTpInf>
+      <ReqdExctnDt><Dt>2027-02-01</Dt></ReqdExctnDt>
+      <Dbtr>
+        <Nm>Acme Industries AG</Nm>
+        <PstlAdr><TwnNm>Mannheim</TwnNm><Ctry>DE</Ctry></PstlAdr>
+        <Id><OrgId><LEI>5299000ACMEDEMO00012</LEI></OrgId></Id>
+      </Dbtr>
+      <DbtrAcct><Id><IBAN>GB55NBBK60161308087657</IBAN></Id><Ccy>GBP</Ccy></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>NBBKGB2LXXX</BICFI></FinInstnId></DbtrAgt>
+      <ChrgBr>SHAR</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId><InstrId>PI000306</InstrId><EndToEndId>FX000123-PI000306</EndToEndId><UETR>311a056e-595c-47ad-a204-488e1400f8e4</UETR></PmtId>
+        <Amt><InstdAmt Ccy="GBP">6738080.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>NBBKGB2LXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr>
+          <Nm>Northbridge Bank plc</Nm>
+          <PstlAdr><TwnNm>London</TwnNm><Ctry>GB</Ctry></PstlAdr>
+          <Id><OrgId><AnyBIC>NBBKGB2LXXX</AnyBIC><LEI>213800NORTHDEMO00045</LEI></OrgId></Id>
+        </Cdtr>
+        <CdtrAcct><Id><IBAN>GB37NBBK60161308863981</IBAN></Id></CdtrAcct>
+        <Purp><Cd>TREA</Cd></Purp>
+        <RmtInf><Ustrd>FX forward FX000123 Counter conf MT300/480074</Ustrd></RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>SPT202612010754210013-003</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>false</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>2500000.00</CtrlSum>
+      <PmtTpInf>
+        <InstrPrty>NORM</InstrPrty>
+        <SvcLvl><Cd>SEPA</Cd></SvcLvl>
+        <CtgyPurp><Cd>TREA</Cd></CtgyPurp>
+      </PmtTpInf>
+      <ReqdExctnDt><Dt>2026-12-02</Dt></ReqdExctnDt>
+      <Dbtr>
+        <Nm>Acme Industries AG</Nm>
+        <PstlAdr><TwnNm>Mannheim</TwnNm><Ctry>DE</Ctry></PstlAdr>
+        <Id><OrgId><LEI>5299000ACMEDEMO00012</LEI></OrgId></Id>
+      </Dbtr>
+      <DbtrAcct><Id><IBAN>DE91500700100007976791</IBAN></Id><Ccy>EUR</Ccy></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>RHHBDEFFXXX</BICFI></FinInstnId></DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId><InstrId>PI000307</InstrId><EndToEndId>FX000125-PI000307</EndToEndId><UETR>aa2ca41d-4365-4459-b8ea-82c3d5a393e9</UETR></PmtId>
+        <Amt><InstdAmt Ccy="EUR">2500000.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>RHHBDEFFXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr>
+          <Nm>Hudson Trust Company</Nm>
+          <PstlAdr><TwnNm>New York</TwnNm><Ctry>US</Ctry></PstlAdr>
+          <Id><OrgId><AnyBIC>HUTCUS33XXX</AnyBIC><LEI>549300HUDSONDEMO0027</LEI></OrgId></Id>
+        </Cdtr>
+        <CdtrAcct><Id><IBAN>DE12500700100009141146</IBAN></Id></CdtrAcct>
+        <Purp><Cd>TREA</Cd></Purp>
+        <RmtInf><Ustrd>FX spot FX000125 Base conf MT300/480148</Ustrd></RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>SPT202612010754210013-004</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>false</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>18777800.00</CtrlSum>
+      <PmtTpInf>
+        <InstrPrty>HIGH</InstrPrty>
+        <SvcLvl><Cd>URGP</Cd></SvcLvl>
+        <CtgyPurp><Cd>TREA</Cd></CtgyPurp>
+      </PmtTpInf>
+      <ReqdExctnDt><Dt>2027-02-01</Dt></ReqdExctnDt>
+      <Dbtr>
+        <Nm>Acme Industries AG</Nm>
+        <PstlAdr><TwnNm>Mannheim</TwnNm><Ctry>DE</Ctry></PstlAdr>
+        <Id><OrgId><LEI>5299000ACMEDEMO00012</LEI></OrgId></Id>
+      </Dbtr>
+      <DbtrAcct><Id><IBAN>CH4208390000814309000</IBAN></Id><Ccy>CHF</Ccy></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>ACBKCHZZXXX</BICFI></FinInstnId></DbtrAgt>
+      <ChrgBr>SHAR</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId><InstrId>PI000322</InstrId><EndToEndId>FX000132-PI000322</EndToEndId><UETR>5e035bca-0e9d-4662-b133-0b63e446a329</UETR></PmtId>
+        <Amt><InstdAmt Ccy="CHF">18777800.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>ACBKCHZZXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr>
+          <Nm>Alpine Commerce Bank</Nm>
+          <PstlAdr><TwnNm>Zurich</TwnNm><Ctry>CH</Ctry></PstlAdr>
+          <Id><OrgId><AnyBIC>ACBKCHZZXXX</AnyBIC><LEI>506700ALPINEDEMO0019</LEI></OrgId></Id>
+        </Cdtr>
+        <CdtrAcct><Id><IBAN>CH1008390000969547600</IBAN></Id></CdtrAcct>
+        <Purp><Cd>TREA</Cd></Purp>
+        <RmtInf><Ustrd>FX swap FX000132 Far counter conf MT300/480407</Ustrd></RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>SPT202612010754210013-005</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>false</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>5037397.26</CtrlSum>
+      <PmtTpInf>
+        <InstrPrty>HIGH</InstrPrty>
+        <SvcLvl><Cd>URGP</Cd></SvcLvl>
+        <CtgyPurp><Cd>TREA</Cd></CtgyPurp>
+      </PmtTpInf>
+      <ReqdExctnDt><Dt>2027-01-15</Dt></ReqdExctnDt>
+      <Dbtr>
+        <Nm>Acme Industries AG</Nm>
+        <PstlAdr><TwnNm>Mannheim</TwnNm><Ctry>DE</Ctry></PstlAdr>
+        <Id><OrgId><LEI>5299000ACMEDEMO00012</LEI></OrgId></Id>
+      </Dbtr>
+      <DbtrAcct><Id><IBAN>GB55NBBK60161308087657</IBAN></Id><Ccy>GBP</Ccy></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>NBBKGB2LXXX</BICFI></FinInstnId></DbtrAgt>
+      <ChrgBr>SHAR</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId><InstrId>PI000330</InstrId><EndToEndId>MM000045-PI000330</EndToEndId><UETR>03ab5303-71e0-4ad4-986d-09ebd7102088</UETR></PmtId>
+        <Amt><InstdAmt Ccy="GBP">5037397.26</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>NBBKGB2LXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr>
+          <Nm>Northbridge Bank plc</Nm>
+          <PstlAdr><TwnNm>London</TwnNm><Ctry>GB</Ctry></PstlAdr>
+          <Id><OrgId><AnyBIC>NBBKGB2LXXX</AnyBIC><LEI>213800NORTHDEMO00045</LEI></OrgId></Id>
+        </Cdtr>
+        <CdtrAcct><Id><IBAN>GB37NBBK60161308863981</IBAN></Id></CdtrAcct>
+        <Purp><Cd>TREA</Cd></Purp>
+        <RmtInf><Ustrd>MM loan MM000045 Principal + interest conf MT300/480629</Ustrd></RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>

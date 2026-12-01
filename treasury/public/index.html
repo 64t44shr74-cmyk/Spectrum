@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spectrum Treasury</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <div class="bname">Spectrum Treasury</div>
+        <div class="bsub" id="entityName">Treasury management demo</div>
+      </div>
+    </div>
+    <div class="topright">
+      <label class="who">User
+        <select id="userSel"></select>
+      </label>
+      <label class="who">Colours
+        <select id="palSel"></select>
+      </label>
+      <button class="live" id="liveBtn" aria-pressed="false" title="Simulate live market ticks">Live market</button>
+      <span class="save" id="saveState">Loading…</span>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#deals">Transactions</a>
+    <a href="#portfolios">Portfolios</a>
+    <a href="#risk">Risk</a>
+    <a href="#settlements">Settlements</a>
+    <a href="#counterparties">Counterparties &amp; SSIs</a>
+    <a href="#market">Market data</a>
+    <a href="#audit">Audit &amp; data</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap"><p class="muted">Loading treasury data…</p></main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
