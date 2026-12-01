@@ -509,9 +509,9 @@ VIEWS.deals = () => {
   <div class="filters">${seg('dealType', [['ALL', 'All'], ['FX', 'FX'], ['MM', 'Money market'], ['OPT', 'Options']])}
   <select id="fStatus" aria-label="Status">${opts([['OPEN', 'Live deals'], ['ALL', 'All statuses'], ...FLOW.map(s => [s, s.charAt(0) + s.slice(1).toLowerCase()]), ['CANCELLED', 'Cancelled']], ui.dealStatus)}</select>
   <input id="fQ" type="search" placeholder="Search id, counterparty, trader…" value="${esc(ui.dealQ)}" style="min-width:220px"></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Deal</th><th>Type</th><th>Trade</th><th>Counterparty</th><th>Details</th><th>Maturity</th><th>Portfolio</th><th class="r">P&amp;L (EUR)</th><th>Status</th></tr></thead><tbody>
-  ${list.map(d => `<tr class="click" data-act="openDeal" data-id="${d.id}"><td data-l="Deal" class="mono">${d.id}</td><td data-l="Type">${TYPES[d.type]}</td><td data-l="Trade" class="num">${dfmt(d.tradeDate)}</td><td data-l="Counterparty">${esc(cpShort(d.cpty))}</td><td data-l="Details">${esc(describe(d))}</td><td data-l="Maturity" class="num">${dfmt(maturity(d))}</td><td data-l="Portfolio">${esc(pfName(d.portfolio))}</td><td data-l="P&L" class="r">${money(pnl(d, m))}</td><td data-l="Status">${chip(d.status)}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No deals match these filters.</td></tr>'}
-  </tbody><tfoot><tr><td colspan="7" data-l="Total">${list.length} deals</td><td class="r" data-l="P&L">${money(tot)}</td><td></td></tr></tfoot></table></div>`;
+  <div class="scroll"><table class="stack"><thead><tr><th>Deal</th><th>Type</th><th>Trade</th><th>Counterparty</th><th>Details</th><th>Maturity</th><th>Portfolio</th><th class="r">P&amp;L (EUR)</th><th>Status</th><th>Payment file</th></tr></thead><tbody>
+  ${list.map(d => `<tr class="click" data-act="openDeal" data-id="${d.id}"><td data-l="Deal" class="mono">${d.id}</td><td data-l="Type">${TYPES[d.type]}</td><td data-l="Trade" class="num">${dfmt(d.tradeDate)}</td><td data-l="Counterparty">${esc(cpShort(d.cpty))}</td><td data-l="Details">${esc(describe(d))}</td><td data-l="Maturity" class="num">${dfmt(maturity(d))}</td><td data-l="Portfolio">${esc(pfName(d.portfolio))}</td><td data-l="P&L" class="r">${money(pnl(d, m))}</td><td data-l="Status">${chip(d.status)}</td><td data-l="Payment file"><button class="sm ghost" data-act="dealXml" data-id="${d.id}">XML</button></td></tr>`).join('') || '<tr><td colspan="10" class="muted">No deals match these filters.</td></tr>'}
+  </tbody><tfoot><tr><td colspan="7" data-l="Total">${list.length} deals</td><td class="r" data-l="P&L">${money(tot)}</td><td colspan="2"></td></tr></tfoot></table></div>`;
 };
 
 VIEWS.portfolios = () => {
@@ -748,6 +748,7 @@ function openDeal(id) {
     <div><h3 style="margin-bottom:6px">Cash flows</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Leg</th><th class="r">Amount</th><th>Ccy</th><th class="r">DF</th><th class="r">PV EUR</th></tr></thead><tbody>${cfs.map(c => `<tr><td class="num">${dfmt(c.date)}</td><td>${esc(c.leg)}</td><td class="r num ${sgn(c.amt)}">${fmtC(c.amt, c.ccy)}</td><td>${c.ccy}</td><td class="r num">${c.date >= TODAY ? fmt(df(m, c.ccy, c.date), 5) : 'settled'}</td><td class="r num">${c.date >= TODAY ? fmt(toEur(m, c.ccy, c.amt * df(m, c.ccy, c.date)), 0) : '—'}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No cash flows.</td></tr>'}</tbody></table></div></div>
     ${pays.length ? `<div><h3 style="margin-bottom:6px">Settlement instructions</h3><div class="scroll"><table><tbody>${pays.map(p => `<tr><td class="mono">${p.id}</td><td class="num">${dfmt(p.date)}</td><td>${p.dir === 'PAY' ? 'Pay' : 'Receive'}</td><td class="r num">${fmtC(p.amount, p.ccy)} ${p.ccy}</td><td>${chip(p.status)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
   const foot = [
+    `<button class="ghost" data-act="dealXml" data-id="${d.id}">pain.001 XML</button>`,
     d.status === 'CAPTURED' && `<button class="pri" data-act="verify" data-id="${d.id}">Verify (4-eyes)</button>`,
     d.status === 'VERIFIED' && `<button class="pri" data-act="confirm" data-id="${d.id}">Match confirmation</button>`,
     d.status === 'CONFIRMED' && maturity(d) < TODAY && `<button class="pri" data-act="settle" data-id="${d.id}">Mark settled</button>`,
@@ -814,6 +815,29 @@ const A = {
     download(r.msgId + '.xml', r.xml, 'application/xml');
     closeDlg(); toast(`File ${r.msgId} created${where}`); commit(`pain.001 file created (${list.length} tx)`, r.msgId);
   },
+  dealXml: ds => {
+    const d = S.deals.find(x => x.id === ds.id);
+    const outs = S.payments.filter(p => p.dealId === d.id && p.dir === 'PAY' && p.status !== 'CANCELLED');
+    const ready = outs.filter(p => p.ssiId), repair = outs.filter(p => !p.ssiId);
+    let pays = ready, draft = false;
+    if (!outs.length) {
+      if (!['CAPTURED', 'VERIFIED'].includes(d.status)) return toast(`${d.id} has no outgoing payments – nothing to pay, only receipts.`, true);
+      // not yet confirmed: build a draft from the deal's cash flows and the counterparty's SSIs
+      const cp = S.counterparties.find(c => c.id === d.cpty);
+      pays = cashflows(d).filter(cf => cf.amt < 0).map((cf, i) => ({ id: 'DRAFT' + (i + 1), dealId: d.id, leg: cf.leg, date: cf.date, ccy: cf.ccy, amount: Math.abs(+cf.amt.toFixed(dp(cf.ccy))), dir: 'PAY', cpty: d.cpty, ssiId: cp.ssis.find(z => z.ccy === cf.ccy && z.active)?.id }));
+      repair.push(...pays.filter(p => !p.ssiId)); pays = pays.filter(p => p.ssiId); draft = true;
+      if (!pays.length) return toast(`${d.id}: no outgoing payments with an SSI`, true);
+    }
+    if (!pays.length) return toast(`${d.id}: all outgoing payments are in repair (missing SSI)`, true);
+    const r = buildPain001(pays);
+    const files = [...new Set(outs.map(p => p.fileId).filter(Boolean))];
+    const note = draft ? `<p class="note">Draft: ${d.id} is ${d.status.toLowerCase()}, so no payment instructions exist yet. This is what the file will look like once the deal is confirmed.</p>`
+      : `<p class="okbox">${pays.length} outgoing payment${pays.length > 1 ? 's' : ''} of ${d.id}: ${pays.map(p => `${p.id} ${fmtC(p.amount, p.ccy)} ${p.ccy} (${p.status.toLowerCase()})`).join(', ')}.${files.length ? ` Already sent in file ${files.join(', ')}.` : ''}</p>`;
+    ui.pending = null; ui.viewXml = r.xml;
+    openDlg(`pain.001.001.09 · ${d.id}`, `${note}${repair.length ? `<p class="note">${repair.length} payment(s) left out: no SSI for ${[...new Set(repair.map(p => p.ccy))].join(', ')}.</p>` : ''}<pre class="xml">${esc(r.xml)}</pre>`,
+      `<button class="ghost" data-act="openDeal" data-id="${d.id}">Back to deal</button>${files.map(f => `<button class="ghost" data-act="viewFile" data-id="${f}">Sent file ${f.slice(-4)}</button>`).join('')}<button class="ghost" data-act="copyXml">Copy XML</button><button class="pri" data-act="dlXml" data-name="${d.id}-pain001.xml">Download</button>`);
+  },
+  dlXml: ds => download(ds.name, ui.viewXml, 'application/xml'),
   viewFile: ds => { const f = S.files.find(x => x.msgId === ds.id); ui.pending = null; ui.viewXml = f.xml; openDlg(f.msgId, `<pre class="xml">${esc(f.xml)}</pre>`, `<button class="ghost" data-act="copyXml">Copy XML</button><button class="pri" data-act="dlFile" data-id="${f.msgId}">Download</button>`); },
   dlFile: ds => { const f = S.files.find(x => x.msgId === ds.id); download(f.msgId + '.xml', f.xml, 'application/xml'); },
   editCp: ds => {
